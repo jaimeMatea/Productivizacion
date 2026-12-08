@@ -2,7 +2,7 @@
 
 ## 1. Qué es
 
-**Uptime Guard API** es un servicio REST en Flask que recibe las lecturas SMART de un disco duro y devuelve la probabilidad de que falle en los próximos 30 días, junto con una decisión para el equipo de operaciones (`Sustituir`, `Vigilar` u `OK`). Está desplegado en Render, en el plan gratuito: <https://uptime-guard-api.onrender.com>.
+**Uptime Guard API** es un servicio REST en Flask que recibe las lecturas SMART de un disco duro y devuelve una puntuación de riesgo (de 0 a 1) de que falle en los próximos 30 días, junto con una decisión para el equipo de operaciones (`Sustituir`, `Vigilar` u `OK`). Está desplegado en Render, en el plan gratuito: <https://uptime-guard-api.onrender.com>.
 
 ## 2. Arquitectura
 
@@ -37,10 +37,10 @@
 
 ## 4. Modelo
 
-- **Datos:** Backblaze Drive Stats, unos 340.000 discos (enero-marzo de 2026). Son datos públicos de telemetría de discos, sin datos personales.
+- **Datos:** Backblaze Drive Stats, unos 340.000 discos (enero-marzo de 2026); el modelo se entrenó con una muestra de 25.993 lecturas. Son datos públicos de telemetría de discos, sin datos personales.
 - **Algoritmo:** Random Forest de 300 árboles dentro de un `Pipeline` de scikit-learn, guardado con `pickle` (9,2 MB).
 - **Entrada:** 17 variables. 15 numéricas (contadores SMART como sectores reasignados `smart_5_raw` y pendientes `smart_197_raw`, horas encendido, ciclos de carga y sus subidas en 7 y 30 días) y 2 categóricas (`fabricante`, `datacenter`).
-- **Salida:** probabilidad de fallo en 30 días, traducida a semáforo: **Sustituir** si el riesgo es ≥ 0,55, **Vigilar** si está entre 0,20 y 0,55, y **OK** si es < 0,20.
+- **Salida:** puntuación de riesgo (0 a 1) de fallo en 30 días, traducida a semáforo: **Sustituir** si el riesgo es ≥ 0,55, **Vigilar** si está entre 0,20 y 0,55, y **OK** si es < 0,20.
 - **Resultados en test:** con el umbral de vigilar detecta el 71 % de los fallos, y el 86 % de las alertas de sustituir son fallos reales.
 - **Variables que faltan:** se rellenan con su valor típico (mediana del conjunto de entrenamiento), así que con 2 o 3 datos ya se puede predecir. La respuesta incluye `datos_usados` para que se vea exactamente con qué valores se ha predicho.
 

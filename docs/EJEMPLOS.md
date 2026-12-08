@@ -24,7 +24,7 @@ export API=http://127.0.0.1:5000
 
 | Campo | Qué es |
 |---|---|
-| `riesgo` | Probabilidad (0 a 1) de que el disco falle en los próximos 30 días |
+| `riesgo` | Puntuación de riesgo (0 a 1) de que el disco falle en los próximos 30 días |
 | `decision` | Semáforo: `Sustituir` (riesgo ≥ 0,55), `Vigilar` (0,20 ≤ riesgo < 0,55) u `OK` (riesgo < 0,20) |
 | `datos_usados` | Las 17 variables con las que ha predicho el modelo: las enviadas y las rellenadas con su valor típico |
 

@@ -4,11 +4,11 @@ Modelo de Machine Learning que da a cada disco duro de un centro de datos una **
 
 | Decisión | Cuándo | Qué hace operaciones |
 |---|---|---|
-| **Sustituir** | riesgo ≥ 0,55 | Cambiar el disco cuanto antes |
+| **Sustituir** | riesgo ≥ 0,55 | Revisarlo primero y cambiarlo si se confirma |
 | **Vigilar** | 0,20 ≤ riesgo < 0,55 | Revisarlo y hacer copia de seguridad |
 | **OK** | riesgo < 0,20 | Nada |
 
-- **Datos:** [Backblaze Drive Stats](https://www.backblaze.com/cloud-storage/resources/hard-drive-test-data), datos SMART públicos de unos 340.000 discos (enero-marzo de 2026). No contiene datos personales.
+- **Datos:** [Backblaze Drive Stats](https://www.backblaze.com/cloud-storage/resources/hard-drive-test-data), datos SMART públicos de unos 340.000 discos (enero-marzo de 2026); el modelo se entrenó con una muestra de 25.993 lecturas. No contiene datos personales.
 - **Modelo:** Random Forest (300 árboles) dentro de un `Pipeline` de scikit-learn, guardado con `pickle`.
 - **Resultados en test:** detecta el 71 % de los fallos con el umbral de vigilar, y el 86 % de las alertas de sustituir son fallos reales.
 - **Proyecto completo:** [github.com/Sheilalbgar/uptime-guard](https://github.com/Sheilalbgar/uptime-guard)
@@ -84,7 +84,7 @@ Con otra versión de scikit-learn, el `.pkl` puede dar avisos o no cargar.
 
 ```bash
 python model/predecir.py      # prueba rápida
-python -m pytest              # 10 pruebas en tests/test_modelo.py
+python -m pytest              # 21 pruebas en tests/test_modelo.py
 ```
 
 ---
