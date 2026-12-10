@@ -3,7 +3,7 @@ import json
 import pytest
 from model.predecir import COLUMNAS, predecir, predecir_varios, semaforo
 
-def test_disco_sin_datos_usa_valores_tipicos():
+def test_disco_sin_datos_usa_valores_tipicos():w
     resultado = predecir({})
     assert 0 <= resultado["riesgo"] <= 1
     assert resultado["decision"] == "OK"
